@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateUrl='indie.xml' b:templateVersion='1.3.0' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+    <meta content='width=device-width, initial-scale=1' name='viewport'/>
+    <title>Nabil El Abdallaoui | Portfolio</title>
+    
+    <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css' rel='stylesheet'/>
+    <link href='https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&amp;family=Inter:wght@300;400;700&amp;display=swap' rel='stylesheet'/>
+
+    <b:skin><![CDATA[
+        /* --- RESET --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --bg: #1e1e1e;
+            --sidebar: #252526;
+            --activity: #333333;
+            --text-main: #d4d4d4;
+            --text-dim: #858585;
+            --accent: #007acc;
+            --keyword: #569cd6;
+            --string: #ce9178;
+            --class: #4ec9b0;
+            --func: #dcdcaa;
+            --comment: #6a9955;
+            --border: #3e3e42;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            overflow: hidden; /* App-like feel */
+            display: flex;
+            font-size: 15px;
+        }
+
+        /* --- SIDEBAR (Activity Bar) --- */
+        .activity-bar {
+            width: 50px;
+            background-color: var(--activity);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 15px;
+            flex-shrink: 0;
+        }
+        
+        .activity-icon {
+            color: var(--text-dim);
+            font-size: 24px;
+            margin-bottom: 25px;
+            cursor: pointer;
+            position: relative;
+            transition: 0.2s;
+        }
+        
+        .activity-icon:hover, .activity-icon.active { color: #fff; }
+        .activity-icon.active::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--accent);
+        }
+
+        /* --- SIDE PANEL (Explorer) --- */
+        .explorer {
+            width: 250px;
+            background-color: var(--sidebar);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+        
+        .explorer-header {
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+        }
+
+        .file-tree { padding: 10px 0; }
+        
+        .file-item {
+            padding: 5px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+        
+        .file-item:hover { background-color: #2a2d2e; }
+        .file-item.active { background-color: #37373d; color: #fff; }
+        
+        .file-icon.js { color: #f1e05a; }
+        .file-icon.css { color: #563d7c; }
+        .file-icon.html { color: #e34c26; }
+        .file-icon.json { color: #cbcb41; }
+
+        /* --- MAIN EDITOR AREA --- */
+        .editor-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background-color: var(--bg);
+        }
+
+        /* Tabs at top of editor */
+        .editor-tabs {
+            display: flex;
+            background-color: var(--sidebar);
+            height: 35px;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--sidebar);
+            color: var(--text-dim);
+            font-size: 0.85rem;
+            border-right: 1px solid var(--bg);
+            cursor: pointer;
+            min-width: 120px;
+        }
+        
+        .tab.active {
+            background-color: var(--bg);
+            color: var(--text-main);
+            border-top: 1px solid var(--accent);
+        }
+
+        /* Code Content */
+        .code-container {
+            padding: 20px 40px;
+            overflow-y: auto;
+            height: 100%;
+            font-family: 'Fira Code', monospace;
+            line-height: 1.6;
+        }
+
+        .line-numbers {
+            color: var(--text-dim);
+            margin-right: 20px;
+            user-select: none;
+            text-align: right;
+            display: inline-block;
+            width: 30px;
+            opacity: 0.5;
+        }
+
+        /* Syntax Highlighting Classes */
+        .kwd { color: var(--keyword); } /* Keyword */
+        .str { color: var(--string); } /* String */
+        .cls { color: var(--class); } /* Class */
+        .fnc { color: var(--func); } /* Function */
+        .cmt { color: var(--comment); } /* Comment */
+
+        /* Regular Content Styling (Resume style) */
+        .resume-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 5px; color: #fff; }
+        h2 { font-size: 1.5rem; color: var(--class); margin-top: 30px; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+        h3 { font-size: 1.1rem; color: var(--func); margin-bottom: 5px; }
+        
+        .job-meta { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 10px; display: flex; justify-content: space-between; }
+        .tag { display: inline-block; background: #2d2d2d; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-right: 5px; color: var(--string); }
+        
+        ul.bullet-list { list-style: none; margin-left: 15px; }
+        ul.bullet-list li::before { content: "▹"; color: var(--accent); margin-right: 10px; }
+        
+        /* Language Switcher */
+        .status-bar {
+            height: 25px;
+            background-color: var(--accent);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 0 15px;
+            font-size: 0.8rem;
+            gap: 15px;
+        }
+        
+        .lang-btn { cursor: pointer; opacity: 0.8; font-weight: bold; }
+        .lang-btn:hover { opacity: 1; text-decoration: underline; }
+
+        /* RTL Support */
+        body.rtl { direction: rtl; }
+        body.rtl .line-numbers { margin-left: 20px; margin-right: 0; }
+        body.rtl .activity-bar { border-left: 1px solid var(--border); border-right: none; }
+        body.rtl ul.bullet-list li::before { content: "◃"; margin-left: 10px; margin-right: 0; }
+        body.rtl .explorer { border-left: 1px solid var(--border); border-right: none; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .explorer { display: none; }
+            .activity-bar { display: none; }
+            .code-container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+        }
+    ]]></b:skin>
+</head>
+<body>
+
+    <div class='activity-bar'>
+        <div class='activity-icon active'><i class='far fa-copy'/></div>
+        <div class='activity-icon'><i class='fas fa-search'/></div>
+        <div class='activity-icon'><i class='fas fa-code-branch'/></div>
+        <div class='activity-icon'><i class='far fa-envelope'/></div>
+    </div>
+
+    <div class='explorer'>
+        <div class='explorer-header'>PROJECT: PORTFOLIO</div>
+        <div class='file-tree'>
+            <div class='file-item active' onclick='switchTab(&apos;teacher&apos;)'>
+                <i class='fas fa-chalkboard-teacher file-icon html'/> teacher.html
+            </div>
+            <div class='file-item' onclick='switchTab(&apos;it&apos;)'>
+                <i class='fas fa-server file-icon css'/> it_manager.css
+            </div>
+            <div class='file-item' onclick='switchTab(&apos;manager&apos;)'>
+                <i class='fas fa-users file-icon js'/> manager.js
+            </div>
+            <div class='file-item' onclick='switchTab(&apos;projects&apos;)'>
+                <i class='fas fa-folder file-icon json'/> projects.json
+            </div>
+        </div>
+    </div>
+
+    <div class='editor-area'>
+        
+        <div class='editor-tabs'>
+            <div class='tab active' id='tab-btn-teacher' onclick='switchTab(&apos;teacher&apos;)'>
+                <i class='fas fa-chalkboard-teacher file-icon html'/> teacher.html
+            </div>
+            <div class='tab' id='tab-btn-it' onclick='switchTab(&apos;it&apos;)'>
+                <i class='fas fa-server file-icon css'/> it_manager.css
+            </div>
+            <div class='tab' id='tab-btn-manager' onclick='switchTab(&apos;manager&apos;)'>
+                <i class='fas fa-users file-icon js'/> manager.js
+            </div>
+        </div>
+
+        <div class='code-container' id='content-display'>
+            </div>
+
+        <div class='status-bar'>
+            <span><i class='fas fa-code-branch'/> master</span>
+            <span class='lang-btn' onclick='setLang(&apos;en&apos;)'>ENG</span>
+            <span class='lang-btn' onclick='setLang(&apos;fr&apos;)'>FRA</span>
+            <span class='lang-btn' onclick='setLang(&apos;ar&apos;)'>ARA</span>
+        </div>
+    </div>
+
+    <b:section id='main' showaddelement='no'/>
+
+    <script>
+    //<![CDATA[
+    // DATA STORE
+    const db = {
+        en: {
+            teacher: `
+                <div class="resume-content">
+                    <span class="cmt">&lt;!-- PROFILE INFO --&gt;</span>
+                    <h1>Nabil El Abdallaoui</h1>
+                    <p class="kwd">const</p> <span class="cls">Role</span> = <span class="str">"Computer Science Teacher"</span>;
+                    <p><span class="kwd">import</span> { Python, Scratch, Robotics } <span class="kwd">from</span> 'Skills';</p>
+                    <br>
+                    <p class="cmt">// Passionate about pedagogy and technology, teaching 200+ students weekly.</p>
+                    
+                    <h2>Experience</h2>
+                    
+                    <h3>Computer Science Teacher</h3>
+                    <div class="job-meta">
+                        <span>Institution Targa, Marrakech</span>
+                        <span>Sep 2024 - Present</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Teaching logical programming (Python, Scratch) to ages 9-16.</li>
+                        <li>Managing 7 classes with over 200 students.</li>
+                        <li>Leading robotics competition teams.</li>
+                    </ul>
+                    <br>
+                    <h3>Digital Literacy Trainer</h3>
+                    <div class="job-meta">
+                        <span>Awrach Program</span>
+                        <span>Dec 2023 - Apr 2024</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Trained 1,249 beneficiaries in digital skills.</li>
+                        <li>Focus on Word, PowerPoint, and basic IT literacy.</li>
+                    </ul>
+
+                    <h2>Education</h2>
+                    <p><span class="cls">Specialized Technician</span> @ ISTA ISGI Azli (2017)</p>
+                    <p><span class="cls">DEUG Chemistry</span> @ FSSM Marrakech (2015)</p>
+                </div>
+            `,
+            it: `
+                <div class="resume-content">
+                    <span class="cmt">/* SYSTEM CONFIGURATION */</span>
+                    <h1>IT Manager</h1>
+                    <p class="kwd">#include</p> &lt;CCNA_Cisco&gt;<br>
+                    <p class="kwd">#include</p> &lt;Network_Security&gt;
+                    <br>
+                    <br>
+                    <div class="tag">CCNA Certified</div>
+                    <div class="tag">Windows Server</div>
+                    <div class="tag">Hardware Repair</div>
+                    
+                    <h2>Technical Experience</h2>
+                    
+                    <h3>IT Specialist</h3>
+                    <div class="job-meta">
+                        <span>Institution Targa</span>
+                        <span>Sep 2024 - Present</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Full infrastructure management and maintenance.</li>
+                        <li>Installation of surveillance systems (CCTV).</li>
+                        <li>Troubleshooting printers and network issues.</li>
+                    </ul>
+                    
+                    <h3>Ad Department Intern</h3>
+                    <div class="job-meta">
+                        <span>Aniryas</span>
+                        <span>2017</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Technical support for advertising campaigns.</li>
+                        <li>Managed ad delivery systems.</li>
+                    </ul>
+                </div>
+            `,
+            manager: `
+                <div class="resume-content">
+                    <span class="cmt">// MARKETING STRATEGY</span>
+                    <h1>Community Manager</h1>
+                    <p><span class="kwd">function</span> <span class="fnc">boostEngagement</span>() {</p>
+                    <p>&nbsp;&nbsp;<span class="kwd">return</span> [ "SEO", "Content Creation", "Social Media" ];</p>
+                    <p>}</p>
+                    <br>
+                    
+                    <h2>Portfolio</h2>
+                    
+                    <h3>Multimedia Content Creator</h3>
+                    <div class="job-meta">
+                        <span>Institution Targa</span>
+                        <span>Sep 2024 - Present</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Professional photography and videography.</li>
+                        <li>Designed flyers and edited 50+ videos.</li>
+                    </ul>
+
+                    <h3>Freelance Manager</h3>
+                    <div class="job-meta">
+                        <span>Upwork / Fiverr</span>
+                        <span>2018 - 2023</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Managed Facebook/Instagram communities.</li>
+                        <li>Built websites using WordPress and Joomla.</li>
+                    </ul>
+                </div>
+            `,
+            projects: `
+                <div class="resume-content">
+                    <span class="cmt">{ "projects": [</span>
+                    
+                    <h2>ArtiSlawi</h2>
+                    <p><span class="str">"Local E-Commerce Platform"</span></p>
+                    <ul class="bullet-list">
+                        <li>Partnered to sell artisanal products internationally.</li>
+                        <li>Managed Facebook Ads campaigns ($ ROI).</li>
+                        <li>Automated Instagram store updates.</li>
+                    </ul>
+                    
+                    <br>
+                    <span class="cmt">] }</span>
+                </div>
+            `
+        },
+        fr: {
+            teacher: `
+                <div class="resume-content">
+                    <span class="cmt">&lt;!-- INFO PROFIL --&gt;</span>
+                    <h1>Nabil El Abdallaoui</h1>
+                    <p class="kwd">const</p> <span class="cls">Role</span> = <span class="str">"Enseignant Informatique"</span>;
+                    <br>
+                    
+                    <h2>Expérience</h2>
+                    
+                    <h3>Professeur d'Informatique</h3>
+                    <div class="job-meta">
+                        <span>Institution Targa, Marrakech</span>
+                        <span>Sept 2024 - Présent</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Enseignement de la programmation (Python, Scratch).</li>
+                        <li>Gestion de 7 classes (+200 élèves).</li>
+                        <li>Encadrement des compétitions de robotique.</li>
+                    </ul>
+                    <br>
+                    <h3>Formateur AWRACH</h3>
+                    <div class="job-meta">
+                        <span>Programme National</span>
+                        <span>Déc 2023 - Avr 2024</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Formation de 1 249 bénéficiaires.</li>
+                        <li>Modules : Word, PowerPoint, Internet.</li>
+                    </ul>
+                </div>
+            `,
+            it: `
+                <div class="resume-content">
+                    <span class="cmt">/* CONFIG SYSTEME */</span>
+                    <h1>Responsable IT</h1>
+                    <div class="tag">Certifié CCNA</div>
+                    <div class="tag">Réseaux</div>
+                    <div class="tag">Maintenance</div>
+                    
+                    <h2>Expérience Technique</h2>
+                    
+                    <h3>Technicien Spécialisé</h3>
+                    <div class="job-meta">
+                        <span>Institution Targa</span>
+                        <span>Sept 2024 - Présent</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Gestion de l'infrastructure réseau.</li>
+                        <li>Installation de caméras de surveillance.</li>
+                        <li>Maintenance du parc informatique et imprimantes.</li>
+                    </ul>
+                </div>
+            `,
+            manager: `
+                <div class="resume-content">
+                    <span class="cmt">// STRATEGIE MARKETING</span>
+                    <h1>Community Manager</h1>
+                    
+                    <h2>Portfolio</h2>
+                    
+                    <h3>Créateur de Contenu</h3>
+                    <div class="job-meta">
+                        <span>Institution Targa</span>
+                        <span>Sept 2024 - Présent</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Photographie et vidéographie professionnelle.</li>
+                        <li>Montage de +50 vidéos institutionnelles.</li>
+                    </ul>
+
+                    <h3>Freelance</h3>
+                    <div class="job-meta">
+                        <span>Upwork / Fiverr</span>
+                        <span>2018 - 2023</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>Gestion de communautés Facebook/Instagram.</li>
+                        <li>Création de sites WordPress.</li>
+                    </ul>
+                </div>
+            `,
+            projects: `
+                <div class="resume-content">
+                    <h2>ArtiSlawi</h2>
+                    <p><span class="str">"Projet E-Commerce Artisanal"</span></p>
+                    <ul class="bullet-list">
+                        <li>Vente de produits artisanaux à l'international.</li>
+                        <li>Gestion des campagnes Facebook Ads.</li>
+                        <li>Automatisation de boutique Instagram.</li>
+                    </ul>
+                </div>
+            `
+        },
+        ar: {
+            teacher: `
+                <div class="resume-content">
+                    <span class="cmt">&lt;!-- الملف الشخصي --&gt;</span>
+                    <h1>نبيل العبدلاوي</h1>
+                    <p class="kwd">const</p> <span class="cls">Role</span> = <span class="str">"أستاذ المعلوميات"</span>;
+                    <br>
+                    
+                    <h2>الخبرة المهنية</h2>
+                    
+                    <h3>أستاذ الإعلاميات</h3>
+                    <div class="job-meta">
+                        <span>مؤسسة تاركة، مراكش</span>
+                        <span>سبتمبر 2024 - الآن</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>تدريس البرمجة (Python, Scratch) للأعمار 9-16.</li>
+                        <li>إدارة 7 فصول تضم أكثر من 200 طالب.</li>
+                        <li>الإشراف على فرق مسابقات الروبوتيك.</li>
+                    </ul>
+                    <br>
+                    <h3>مكون في برنامج أوراش</h3>
+                    <div class="job-meta">
+                        <span>برنامج وطني</span>
+                        <span>ديسمبر 2023 - أبريل 2024</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>تدريب 1249 مستفيد على المهارات الرقمية.</li>
+                        <li>التركيز على Word و PowerPoint.</li>
+                    </ul>
+                </div>
+            `,
+            it: `
+                <div class="resume-content">
+                    <span class="cmt">/* إعدادات النظام */</span>
+                    <h1>مدير تقنية المعلومات</h1>
+                    <div class="tag">شهادة CCNA</div>
+                    <div class="tag">الشبكات</div>
+                    <div class="tag">الصيانة</div>
+                    
+                    <h2>الخبرة التقنية</h2>
+                    
+                    <h3>تقني متخصص</h3>
+                    <div class="job-meta">
+                        <span>مؤسسة تاركة</span>
+                        <span>سبتمبر 2024 - الآن</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>إدارة البنية التحتية للشبكة.</li>
+                        <li>تركيب كاميرات المراقبة.</li>
+                        <li>صيانة أجهزة الكمبيوتر والطابعات.</li>
+                    </ul>
+                </div>
+            `,
+            manager: `
+                <div class="resume-content">
+                    <span class="cmt">// استراتيجية التسويق</span>
+                    <h1>مدير المجتمع الرقمي</h1>
+                    
+                    <h2>المحفظة</h2>
+                    
+                    <h3>صانع محتوى متعدد الوسائط</h3>
+                    <div class="job-meta">
+                        <span>مؤسسة تاركة</span>
+                        <span>سبتمبر 2024 - الآن</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>التصوير الفوتوغرافي والفيديو الاحترافي.</li>
+                        <li>تعديل أكثر من 50 فيديو.</li>
+                    </ul>
+
+                    <h3>عمل حر</h3>
+                    <div class="job-meta">
+                        <span>Upwork / Fiverr</span>
+                        <span>2018 - 2023</span>
+                    </div>
+                    <ul class="bullet-list">
+                        <li>إدارة مجتمعات فيسبوك وإنستغرام.</li>
+                        <li>إنشاء مواقع ووردبريس.</li>
+                    </ul>
+                </div>
+            `,
+            projects: `
+                <div class="resume-content">
+                    <h2>ArtiSlawi</h2>
+                    <p><span class="str">"مشروع تجارة إلكترونية"</span></p>
+                    <ul class="bullet-list">
+                        <li>بيع المنتجات الحرفية دولياً.</li>
+                        <li>إدارة حملات إعلانية على فيسبوك.</li>
+                        <li>أتمتة متجر إنستغرام.</li>
+                    </ul>
+                </div>
+            `
+        }
+    };
+
+    let curLang = 'en';
+    let curTab = 'teacher';
+
+    function render() {
+        // Set Content
+        const content = db[curLang][curTab];
+        document.getElementById('content-display').innerHTML = content;
+        
+        // Update Tabs UI
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById('tab-btn-' + curTab).classList.add('active');
+        
+        // Update File Tree UI
+        document.querySelectorAll('.file-item').forEach(f => f.classList.remove('active'));
+        // Simple logic to highlight file tree based on tab index
+        const indexMap = {'teacher':0, 'it':1, 'manager':2, 'projects':3};
+        if(indexMap[curTab] !== undefined) {
+            document.querySelectorAll('.file-item')[indexMap[curTab]].classList.add('active');
+        }
+
+        // Handle RTL
+        if (curLang === 'ar') {
+            document.body.classList.add('rtl');
+        } else {
+            document.body.classList.remove('rtl');
+        }
+    }
+
+    function switchTab(tab) {
+        curTab = tab;
+        render();
+    }
+
+    function setLang(lang) {
+        curLang = lang;
+        render();
+    }
+
+    // Initialize
+    render();
+
+    //]]>
+    </script>
+</body>
+</html>
